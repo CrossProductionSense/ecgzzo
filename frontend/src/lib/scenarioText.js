@@ -1,0 +1,47 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+const REPLACEMENTS = [
+  ["scenario.copy.mixedFailureSupport", /Failure to hold (?:above|por encima de) (?:nearby|cerca deby) (?:support|soporte) (?:at|en)/gi],
+  ["scenario.copy.mixedRecoveryResistance", /Recovery (?:above|por encima de) (?:nearby|cerca deby) (?:resistance|resistencia) (?:at|en)/gi],
+  ["scenario.copy.mixedRecoverySupport", /Recovery (?:above|por encima de) (?:nearby|cerca deby) (?:support|soporte) (?:at|en)/gi],
+  ["scenario.copy.failureSupport", /Failure to hold above nearby support at/gi],
+  ["scenario.copy.recoveryResistance", /Recovery above nearby resistance at/gi],
+  ["scenario.copy.recoverySupport", /Recovery above nearby support at/gi],
+  ["scenario.copy.tradeVah", /Trade into VAH at/gi],
+  ["scenario.copy.tradePoc", /Trade into POC at/gi],
+  ["scenario.copy.priceHolds", /Price holds above/gi],
+  ["scenario.copy.priceReclaims", /Price reclaims/gi],
+  ["scenario.copy.priceRemains", /Price remains below/gi],
+  ["scenario.copy.priceLoses", /Price loses/gi],
+  ["scenario.copy.priceTests", /Price tests/gi],
+  ["scenario.copy.sustainedAbove", /Sustained trade above/gi],
+  ["scenario.copy.sustainedBelow", /Sustained trade below/gi],
+  ["scenario.copy.failureHold", /Failure to hold above/gi],
+  ["scenario.copy.recoveryAbove", /Recovery above/gi],
+  ["scenario.copy.mixedPriceHolds", /El precio mantiene/gi],
+  ["scenario.copy.mixedSustainedTrade", /Sustained trade/gi],
+  ["scenario.copy.mixedFailureHold", /Failure to hold/gi],
+  ["scenario.copy.mixedRecovery", /Recovery/gi],
+  ["scenario.copy.mixedTradeInto", /Trade into/gi],
+  ["scenario.copy.aboveWord", /\babove\b/gi],
+  ["scenario.copy.belowWord", /\bbelow\b/gi],
+  ["scenario.copy.atWord", /\bat\b/gi],
+  ["scenario.copy.brokenNearby", /cerca deby/gi],
+  ["scenario.copy.resistance", /\bresistance\b/gi],
+  ["scenario.copy.support", /\bsupport\b/gi],
+  ["scenario.copy.nearby", /\bnearby\b/gi],
+  ["scenario.copy.regularSession", /in REGULAR session/gi],
+  ["scenario.copy.gammaRegime", /Gamma regime is/gi],
+  ["scenario.copy.dataStatus", /data status:/gi],
+  ["scenario.copy.classified", /is classified as/gi],
+  ["scenario.copy.positiveGamma", /POSITIVE_GAMMA/g],
+  ["scenario.copy.negativeGamma", /NEGATIVE_GAMMA/g],
+  ["scenario.copy.neutralGamma", /NEUTRAL_GAMMA/g],
+  ["scenario.copy.aboveGamma", /ABOVE_MAJOR_GAMMA/g],
+  ["scenario.copy.belowGamma", /BELOW_MAJOR_GAMMA/g],
+  ["scenario.copy.spot", /^Spot\b/],
+];
+
+export function localizeScenarioText(value, t) {
+  if (typeof value !== "string" || !value) return value;
+  return REPLACEMENTS.reduce((text, [key, pattern]) => text.replace(pattern, t(key, text.match(pattern)?.[0] || "")), value);
+}
